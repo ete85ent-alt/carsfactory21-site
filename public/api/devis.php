@@ -11,9 +11,9 @@ header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
 
 /* ───────── Réglages (à compléter avant la mise en ligne) ───────── */
-const DESTINATAIRE     = '[E-mail du garage]';
-const EXPEDITEUR       = '[Adresse d’envoi du site, ex. site@cars-factory-21.fr]';
-const SITES_AUTORISES  = ['https://www.cars-factory-21.fr', 'https://cars-factory-21.fr', 'http://localhost:5173'];
+const DESTINATAIRE     = 'contact@carsfactory21.fr';
+const EXPEDITEUR       = 'contact@carsfactory21.fr';
+const SITES_AUTORISES  = ['https://www.carsfactory21.fr', 'https://carsfactory21.fr', 'http://localhost:5173'];
 const MAX_PAR_JOUR     = 40;                // protection contre les envois massifs
 const MAX_PAR_ADRESSE  = 5;                 // par adresse IP et par jour : un robot seul ne bloque pas le formulaire pour tout le monde
 const PHOTOS_MAX       = 3;

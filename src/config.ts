@@ -8,10 +8,10 @@ export const site = {
   nom: 'Cars Factory 21',
   metier: 'Carrosserie, peinture et mécanique',
   // Adresse du site en ligne : à confirmer (nom de domaine pas encore choisi)
-  siteUrl: 'https://www.cars-factory-21.fr',
+  siteUrl: 'https://www.carsfactory21.fr',
   telephone: '07 59 56 38 39',
   telephoneLien: '+33759563839',
-  email: '[E-mail]',
+  email: 'contact@carsfactory21.fr',
   // Adresse du garage, à Saint-Apollinaire ; le garage vient chercher les véhicules et les restitue
   adresse: { rue: '6 rue de Bastogne', codePostal: '21850', ville: 'Saint-Apollinaire', departement: 'Côte-d’Or' },
   lienItineraire: 'https://www.google.com/maps/dir/?api=1&destination=47.3391354,5.0720674',

@@ -8,7 +8,7 @@ import path from 'node:path'
 const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(racine, 'dist')
 const serveur = path.join(racine, 'dist-serveur', 'entree-serveur.js')
-const SITE = 'https://www.cars-factory-21.fr'   // même valeur que siteUrl dans src/config.ts
+const SITE = 'https://www.carsfactory21.fr'   // même valeur que siteUrl dans src/config.ts
 
 const echapper = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
