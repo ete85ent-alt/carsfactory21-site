@@ -14,7 +14,7 @@ const MOTS_CLES: Record<string, string[]> = {
   '/mecanique-generale': ['frein', 'plaquette', 'disque', 'embrayage', 'distribution', 'courroie', 'amortisseur', 'suspension', 'echappement', 'batterie', 'demarrage', 'bruit', 'mecanique'],
   '/entretien-vidange': ['vidange', 'huile', 'filtre', 'revision', 'entretien', 'controle technique', 'niveau', 'carnet'],
   '/diagnostic-automobile': ['voyant', 'diagnostic', 'valise', 'code defaut', 'moteur', 'capteur', 'mode degrade', 'airbag', 'abs', 'perte de puissance'],
-  '/entretien-flotte-entreprise': ['flotte', 'entreprise', 'societe', 'parc', 'vehicule de societe', 'professionnel', 'utilitaire', 'commercial'],
+  '/entretien-flotte-entreprise': ['flotte', 'entreprise', 'societe', 'parc', 'vehicule de societe', 'professionnel', 'utilitaire', 'commercial', 'flotto', 'gestion de flotte'],
   '/reparation-retour-leasing': ['leasing', 'lld', 'loa', 'location', 'restitution', 'loueur', 'fin de contrat', 'rendre la voiture'],
   '/depannage-auto': ['depannage', 'remorquage', 'panne', 'depanneuse', 'urgence', 'nuit', '24h', 'ne demarre pas', 'en panne'],
 }

@@ -126,10 +126,10 @@ export const PRESTATIONS: PagePrestation[] = [
     titre: 'Flotte auto d’entreprise près de Dijon | Cars Factory 21',
     description: 'Entreprises : on s’occupe de votre flotte de véhicules, mécanique, suivi des réparations, entretien et dépannage. Cars Factory 21, Saint-Apollinaire.',
     h1: 'On s’occupe de votre flotte de véhicules',
-    accroche: 'Artisans, PME, commerciaux : vos véhicules de société sont entretenus et réparés au même endroit, avec un seul interlocuteur pour toute la flotte.',
-    interventions: ['Mécanique et diagnostic', 'Suivi des réparations, véhicule par véhicule', 'Entretien et vidanges de toute la flotte', 'Carrosserie et peinture après un sinistre', 'Dépannage 24 h/24 de vos véhicules', 'Remise en état avant le retour de leasing', '[Facturation et suivi par véhicule : à confirmer avec le garage]'],
+    accroche: 'Artisans, PME, commerciaux : vos véhicules de société sont entretenus et réparés au même endroit, avec un seul interlocuteur. Grâce à l’application Flotto, nous gérons et suivons toute votre flotte.',
+    interventions: ['Gestion de votre flotte avec l’application Flotto : échéances (contrôle technique, révision, assurance, fin de contrat), réparations et dépenses suivies', 'Mécanique et diagnostic', 'Suivi des réparations, véhicule par véhicule', 'Entretien et vidanges de toute la flotte', 'Carrosserie et peinture après un sinistre', 'Dépannage 24 h/24 de vos véhicules', 'Remise en état avant le retour de leasing', '[Facturation et suivi par véhicule : à confirmer avec le garage]'],
     deroulement: [['Premier contact', 'Vous présentez votre parc : nombre de véhicules, modèles, besoins.'], ['Organisation', 'Les interventions sont planifiées pour limiter l’immobilisation de vos véhicules.'], ['Suivi', 'Chaque intervention vous est expliquée, véhicule par véhicule.']],
-    faq: [['À partir de combien de véhicules ?', '[À confirmer avec le garage.]'], ['Vous occupez-vous des véhicules en leasing ?', 'Oui : entretien pendant le contrat et remise en état avant la restitution au loueur.']],
+    faq: [['Comment suivez-vous ma flotte ?', 'Avec l’application Flotto : chaque véhicule a ses échéances (contrôle technique, révision, assurance, fin de contrat), ses réparations et ses dépenses. Rien n’est oublié, et vous savez où en est chaque véhicule.'], ['À partir de combien de véhicules ?', '[À confirmer avec le garage.]'], ['Vous occupez-vous des véhicules en leasing ?', 'Oui : entretien pendant le contrat et remise en état avant la restitution au loueur.']],
     liees: ['/reparation-retour-leasing', '/entretien-vidange'],
   },
   {
