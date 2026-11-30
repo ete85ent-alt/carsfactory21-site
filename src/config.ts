@@ -34,7 +34,7 @@ export const site = {
     ['Instagram', ''],
     ['TikTok', 'https://www.tiktok.com/@carsfactory212'],
     ['Snapchat', ''],
-    ['WhatsApp', ''],
+    ['WhatsApp', 'https://wa.me/33759563839'],   // même numéro que telephoneLien
   ] as [string, string][],
   snapcode: '',                    // image du Snapcode Snapchat du garage, ex. '/reseaux/snapcode.svg' (à fournir)
   horaires: [
