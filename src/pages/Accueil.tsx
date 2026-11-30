@@ -30,6 +30,8 @@ function donneesGarage() {
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Prestations', itemListElement: PRESTATIONS.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.nom, url: site.siteUrl + p.chemin } })) },
   }
   if (rempli(site.email)) d.email = site.email
+  const profils = site.reseaux.map(([, url]) => url).filter(Boolean)
+  if (profils.length) d.sameAs = profils   // fiche Google, TikTok… : relie le site aux profils du garage pour Google
   return d
 }
 

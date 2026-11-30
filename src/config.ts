@@ -25,14 +25,14 @@ export const site = {
   ],
   // Agenda Cal.com du garage (ex. 'cars-factory-21/rendez-vous') : vide = agenda de démonstration
   calLink: '',
-  lienAvisGoogle: '',              // lien vers les avis Google du garage (à récupérer sur la fiche)
+  lienAvisGoogle: 'https://share.google/71F257lrhUGXV8BaR',              // lien vers les avis Google du garage (à récupérer sur la fiche)
   // Réseaux sociaux du garage : [nom, lien]. Lien vide = pas encore de compte
   // (l'emplacement n'apparaît que sur la démonstration ; sur le vrai site, seuls les liens remplis s'affichent).
   reseaux: [
-    ['Fiche Google', ''],
+    ['Fiche Google', 'https://share.google/71F257lrhUGXV8BaR'],
     ['Facebook', ''],
     ['Instagram', ''],
-    ['TikTok', ''],
+    ['TikTok', 'https://www.tiktok.com/@carsfactory212'],
     ['Snapchat', ''],
     ['WhatsApp', ''],
   ] as [string, string][],
