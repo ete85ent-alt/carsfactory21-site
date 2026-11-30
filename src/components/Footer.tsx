@@ -24,6 +24,12 @@ function Reseaux() {
                 </li>
               ))}
             </ul>
+            {/* Avis Google : le premier critère du référencement local */}
+            {site.lienAvisGoogle && (
+              <a href={site.lienAvisGoogle} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-white px-4 text-[15px] font-semibold text-noir no-underline hover:bg-white/90">
+                <span aria-hidden="true" className="text-[#F5B400]">★★★★★</span>Laisser un avis Google
+              </a>
+            )}
           </div>
         )}
         <div className="flex items-center gap-4">

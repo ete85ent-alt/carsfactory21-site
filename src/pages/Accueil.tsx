@@ -23,6 +23,7 @@ function donneesGarage() {
     name: site.nom, url: `${site.siteUrl}/`, image: `${site.siteUrl}/photos/atelier-1920.webp`,
     description: 'Carrosserie, peinture, covering, réparation après sinistre, mécanique, entretien, diagnostic, dépannage 24 h/24, flottes de véhicules d’entreprise et remise en état avant retour de leasing, à Saint-Apollinaire, près de Dijon.',
     telephone: site.telephoneLien,
+    contactPoint: { '@type': 'ContactPoint', telephone: site.telephoneLien, contactType: 'customer service', areaServed: 'FR', availableLanguage: 'French' },
     geo: { '@type': 'GeoCoordinates', latitude: accueil.lat, longitude: accueil.lon },
     address: { '@type': 'PostalAddress', streetAddress: site.adresse.rue, postalCode: site.adresse.codePostal, addressLocality: site.adresse.ville, addressRegion: 'Bourgogne-Franche-Comté', addressCountry: 'FR' },
     openingHoursSpecification: site.horairesGoogle.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.jours, opens: h.ouverture, closes: h.fermeture })),
