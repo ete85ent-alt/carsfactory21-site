@@ -36,6 +36,11 @@ export default function Header() {
   const vehicule = useVehicule()
   return (
     <>
+      {site.enConstruction && (
+        <p role="status" className="bg-[#FFF4D6] px-4 py-1.5 text-center text-[13px] font-semibold text-[#6B4E00]">
+          Site en cours de construction : certaines informations peuvent encore évoluer.
+        </p>
+      )}
       <Bandeau />
       <header className="sticky top-0 z-50 bg-noir text-white shadow-[0_2px_10px_rgba(0,0,0,0.3)]">
         <Container className="flex h-[68px] items-center gap-3 md:h-[80px] md:gap-5">

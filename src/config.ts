@@ -9,6 +9,8 @@ export const site = {
   metier: 'Carrosserie, peinture et mécanique',
   // Adresse du site en ligne : à confirmer (nom de domaine pas encore choisi)
   siteUrl: 'https://www.carsfactory21.fr',
+  // Bandeau « Site en cours de construction » en haut de toutes les pages : passer à false quand le site est terminé
+  enConstruction: true,
   telephone: '07 59 56 38 39',
   telephoneLien: '+33759563839',
   email: 'contact@carsfactory21.fr',
