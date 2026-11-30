@@ -64,6 +64,35 @@ export default function Prestation({ chemin }: { chemin: string }) {
           </Container>
         </section>
 
+        {/* ── Captures d'écran (ex. l'application Flotto pour les flottes d'entreprise) ── */}
+        {p.galerie && (
+          <section aria-labelledby="titre-galerie" className="bg-noir text-white">
+            <Container className="flex flex-col gap-8 py-16 md:py-24">
+              <div className="flex max-w-[760px] flex-col gap-4">
+                <h2 id="titre-galerie" className="text-[30px] font-bold uppercase leading-none md:text-[44px]">{p.galerie.titre}</h2>
+                <p className="text-[17px] leading-relaxed text-white/75">{p.galerie.texte}</p>
+              </div>
+              <div className="grid gap-5 lg:grid-cols-2">
+                {p.galerie.images.filter((i) => i.format === 'ordinateur').map((i) => (
+                  <figure key={i.src} className="m-0 flex flex-col gap-2">
+                    <img src={vers(i.src)} alt={i.alt} width={1400} height={875} loading="lazy" className="w-full rounded-lg border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.5)]" />
+                    <figcaption className="text-[14px] text-white/70">{i.legende}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <div className="grid grid-cols-3 gap-3 sm:gap-6 lg:mx-auto lg:max-w-[820px]">
+                {p.galerie.images.filter((i) => i.format === 'telephone').map((i) => (
+                  <figure key={i.src} className="m-0 flex flex-col gap-2">
+                    <img src={vers(i.src)} alt={i.alt} width={480} height={1039} loading="lazy" className="w-full rounded-[18px] border-4 border-acier shadow-[0_20px_60px_rgba(0,0,0,0.5)]" />
+                    <figcaption className="text-[12px] text-white/70 sm:text-[14px]">{i.legende}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <a href="#devis" className={`${btnRouge} self-start`}>Parler de ma flotte</a>
+            </Container>
+          </section>
+        )}
+
         <section className="bg-fond">
           <Container className="grid gap-10 py-16 md:py-20 lg:grid-cols-12">
             <div className="lg:col-span-4"><TitreSection label="FAQ" titre="Vos questions" /></div>

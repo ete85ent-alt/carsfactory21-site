@@ -21,6 +21,8 @@ export type PagePrestation = {
   deroulement: [string, string][]
   faq: [string, string][]
   liees: string[]
+  /** Captures d'écran à montrer (ex. l'application Flotto) : public/<src>, ordinateur (16/10) ou téléphone (portrait). */
+  galerie?: { titre: string; texte: string; images: { src: string; alt: string; legende: string; format: 'ordinateur' | 'telephone' }[] }
 }
 
 export const PRESTATIONS: PagePrestation[] = [
@@ -131,6 +133,17 @@ export const PRESTATIONS: PagePrestation[] = [
     deroulement: [['Premier contact', 'Vous présentez votre parc : nombre de véhicules, modèles, besoins.'], ['Organisation', 'Les interventions sont planifiées pour limiter l’immobilisation de vos véhicules.'], ['Suivi', 'Chaque intervention vous est expliquée, véhicule par véhicule.']],
     faq: [['Comment suivez-vous ma flotte ?', 'Avec l’application Flotto : chaque véhicule a ses échéances (contrôle technique, révision, assurance, fin de contrat), ses réparations et ses dépenses. Rien n’est oublié, et vous savez où en est chaque véhicule.'], ['À partir de combien de véhicules ?', '[À confirmer avec le garage.]'], ['Vous occupez-vous des véhicules en leasing ?', 'Oui : entretien pendant le contrat et remise en état avant la restitution au loueur.']],
     liees: ['/reparation-retour-leasing', '/entretien-vidange'],
+    galerie: {
+      titre: 'Votre flotte suivie dans l’application Flotto',
+      texte: 'Échéances, réparations, dépenses, conducteurs : tout est au même endroit, sur ordinateur et sur téléphone. Vous voyez d’un coup d’œil où en est chaque véhicule, et rien n’est oublié.',
+      images: [
+        { src: '/flotto/pc-tableau.webp', alt: 'Tableau de bord Flotto : véhicules suivis, échéances en retard, dépenses du mois', legende: 'Le tableau de bord : toute la flotte et les échéances à traiter', format: 'ordinateur' },
+        { src: '/flotto/pc-fiche.webp', alt: 'Fiche véhicule Flotto : conducteur, kilométrage, échéances et relevés', legende: 'La fiche de chaque véhicule : échéances, coûts, kilométrage', format: 'ordinateur' },
+        { src: '/flotto/tel-tableau.webp', alt: 'Flotto sur téléphone : tableau de bord', legende: 'Sur téléphone, partout', format: 'telephone' },
+        { src: '/flotto/tel-conducteur.webp', alt: 'Flotto sur téléphone : espace conducteur', legende: 'L’espace du conducteur', format: 'telephone' },
+        { src: '/flotto/tel-garage.webp', alt: 'Flotto sur téléphone : les véhicules de la flotte', legende: 'Tous les véhicules en un écran', format: 'telephone' },
+      ],
+    },
   },
   {
     chemin: '/reparation-retour-leasing', famille: 'Services', icone: 'leasing', photo: 'carrosserie',
