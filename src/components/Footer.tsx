@@ -4,6 +4,7 @@ import { Aide, BarreMobile } from './Actions'
 import { Container } from './ui'
 import { site, accueil, adresseLieu } from '../config'
 import { PRESTATIONS } from '../pages/services'
+import { LogoReseau } from './LogosReseaux'
 
 /** Réseaux sociaux du garage et QR code du site. Sur la démonstration, les comptes pas encore créés apparaissent en pointillés. */
 function Reseaux() {
@@ -18,8 +19,8 @@ function Reseaux() {
               {reseaux.map(([nom, url]) => (
                 <li key={nom}>
                   {url
-                    ? <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full border border-white/30 px-4 text-[15px] font-semibold text-white no-underline hover:border-white">{nom}</a>
-                    : <span className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-dashed border-amber-300/70 px-4 text-[14px] text-amber-100">{nom}<span className="text-[12px] text-amber-200/70">· à ajouter</span></span>}
+                    ? <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 px-4 text-[15px] font-semibold text-white no-underline hover:border-white"><LogoReseau nom={nom} />{nom}</a>
+                    : <span className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-dashed border-amber-300/70 px-4 text-[14px] text-amber-100"><LogoReseau nom={nom} taille={16} />{nom}<span className="text-[12px] text-amber-200/70">· à ajouter</span></span>}
                 </li>
               ))}
             </ul>
