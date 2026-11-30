@@ -19,7 +19,7 @@ function Reseaux() {
               {reseaux.map(([nom, url]) => (
                 <li key={nom}>
                   {url
-                    ? <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 px-4 text-[15px] font-semibold text-white no-underline hover:border-white"><LogoReseau nom={nom} />{nom === 'WhatsApp' ? `WhatsApp · ${site.telephone}` : nom}</a>
+                    ? <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 px-4 text-[15px] font-semibold text-white no-underline hover:border-white"><LogoReseau nom={nom} />{nom}</a>
                     : <span className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-dashed border-amber-300/70 px-4 text-[14px] text-amber-100"><LogoReseau nom={nom} taille={16} />{nom}<span className="text-[12px] text-amber-200/70">· à ajouter</span></span>}
                 </li>
               ))}
