@@ -1,6 +1,7 @@
 import { vers } from '../vers'
 import { useEffect, useState } from 'react'
 import { Ico } from './ui'
+import { LogoReseau } from './LogosReseaux'
 import { site, accueil, itineraire } from '../config'
 
 /** Téléphone : barre fixée en bas de l'écran, sous le pouce. Appeler · Itinéraire · Devis. */
@@ -13,6 +14,19 @@ export function BarreMobile() {
       <a href={itineraire(accueil)} target="_blank" rel="noopener noreferrer" className={`${lien} text-white`}><Ico nom="lieu" taille={22} />Itinéraire</a>
       <a href={vers('/#devis')} className={`${lien} text-white`}><Ico nom="devis" taille={22} />Devis</a>
     </nav>
+  )
+}
+
+/** Bulle verte WhatsApp, sur toutes les pages : au-dessus de la barre du bas sur téléphone, en bas à gauche sur ordinateur. */
+export function BulleWhatsApp() {
+  const lien = site.reseaux.find(([nom]) => nom === 'WhatsApp')?.[1]
+  if (!lien) return null
+  const message = encodeURIComponent('Bonjour, je vous contacte depuis le site de Cars Factory 21.')
+  return (
+    <a href={`${lien}?text=${message}`} target="_blank" rel="noopener noreferrer" aria-label="Écrire au garage sur WhatsApp"
+      className="fixed bottom-[calc(76px+env(safe-area-inset-bottom))] right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white no-underline shadow-lg hover:bg-[#1EBE5A] lg:bottom-6 lg:left-6 lg:right-auto">
+      <LogoReseau nom="WhatsApp" taille={30} />
+    </a>
   )
 }
 

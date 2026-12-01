@@ -1,6 +1,6 @@
 import { vers, DEMO } from '../vers'
 import { Logo } from './Logo'
-import { Aide, BarreMobile } from './Actions'
+import { Aide, BarreMobile, BulleWhatsApp } from './Actions'
 import { Container } from './ui'
 import { site, accueil, adresseLieu } from '../config'
 import { PRESTATIONS } from '../pages/services'
@@ -88,6 +88,7 @@ export default function Footer() {
       </div>
       <BarreMobile />
       <Aide />
+      <BulleWhatsApp />
     </footer>
   )
 }

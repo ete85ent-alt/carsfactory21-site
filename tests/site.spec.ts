@@ -91,6 +91,13 @@ test('en-tête : « Suivre le garage » avec les comptes remplis', async ({ page
   await expect(suivre.getByRole('link', { name: /WhatsApp/ })).toHaveCount(0)
 })
 
+test('bulle verte WhatsApp sur toutes les pages', async ({ page }) => {
+  await page.goto('/carrosserie')
+  const bulle = page.getByRole('link', { name: 'Écrire au garage sur WhatsApp' })
+  await expect(bulle).toBeVisible()
+  await expect(bulle).toHaveAttribute('href', /^https:\/\/wa\.me\/33759563839\?text=/)
+})
+
 test('vidéo : image de couverture, chargée seulement au clic, fichier servi', async ({ page, request }) => {
   await page.goto('/')
   const video = page.locator('#video video')
