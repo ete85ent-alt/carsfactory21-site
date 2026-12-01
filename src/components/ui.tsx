@@ -78,7 +78,7 @@ export function Ico({ nom, taille = 24, className = '' }: { nom: keyof typeof TR
   )
 }
 
-export type NomPhoto = 'atelier' | 'garage' | 'carrosserie' | 'peinture' | 'sinistre' | 'mecanique' | 'entretien' | 'diagnostic' | 'covering' | 'depannage' | 'lavage'
+export type NomPhoto = 'atelier' | 'garage' | 'carrosserie' | 'peinture' | 'sinistre' | 'mecanique' | 'entretien' | 'diagnostic' | 'covering' | 'depannage' | 'lavage' | 'recherche'
 
 /** Vraie photo de l'atelier (fournie par le garage), et non photo d'illustration Unsplash. */
 export const photoReelle = (nom: NomPhoto) => photos[nom].reelle

@@ -158,7 +158,7 @@ export const PRESTATIONS: PagePrestation[] = [
     liees: ['/carrosserie', '/entretien-flotte-entreprise'],
   },
   {
-    chemin: '/recherche-vehicule', famille: 'Services', icone: 'recherche', photo: 'garage',
+    chemin: '/recherche-vehicule', famille: 'Services', icone: 'recherche', photo: 'recherche',
     nom: 'Recherche de véhicule', resume: 'Vous avez une voiture en tête ? On la trouve pour vous.',
     titre: 'Recherche de véhicule personnalisée | Cars Factory 21',
     description: 'Vous cherchez une voiture précise ? Cars Factory 21 la recherche pour vous selon vos critères et votre budget, la contrôle et vous la prépare. Près de Dijon.',

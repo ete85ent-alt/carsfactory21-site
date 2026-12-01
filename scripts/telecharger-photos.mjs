@@ -18,6 +18,7 @@ const PHOTOS = {
   covering: ['photo-1699078137802-d466758a533d', 'une-voiture-noire-et-orange-garee-devant-un-rideau-efY8tRSxnh8'],
   depannage: ['photo-1686966933735-305bd8fe0a77', 'une-voiture-bleue-chargee-sur-un-camion-a-plate-forme-UanilB8ZktA'],
   lavage: ['photo-1543857182-68106299b6b2', 'deux-hommes-lavant-un-suv-noir-ci7gkM_29wA'],
+  recherche: ['photo-1677440389473-32cf5e679891', 'une-mercedes-benz-sports-car-garee-dans-un-champ-5fKHZg4uyRs'],
 }
 // Déjà téléchargées : on ne refait que les nouvelles (supprimer un fichier pour le retélécharger)
 const dejaLa = (nom) => LARGEURS.every((l) => fs.existsSync(path.join(sortie, `${nom}-${l}.webp`)))
