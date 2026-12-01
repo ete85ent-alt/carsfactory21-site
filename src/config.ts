@@ -58,15 +58,17 @@ export const site = {
   references: [
     { nom: 'Eiffage', logo: '' },
     { nom: 'Colas', logo: '' },
-    { nom: '', logo: '' },
-    { nom: '', logo: '' },
+    { nom: 'SPIE', logo: '' },
+    { nom: 'Proxiserve', logo: '' },
+    { nom: 'Secours populaire', logo: '' },
   ] as { nom: string; logo: string }[],
   // Photos de véhicules d'entreprises clientes : [fichier dans public/references/, légende].
   // Fichier vide = encadré vide (visible aussi sur le vrai site, en attendant la photo) ; retirer la ligne pour supprimer l'encadré.
   photosReferences: [
-    ['', ''],
-    ['', ''],
-    ['', ''],
+    ['/references/eiffage.webp', 'Eiffage Génie civil : entretien à l’atelier'],
+    ['/references/spie.webp', 'SPIE : réparation après un choc arrière'],
+    ['/references/proxiserve.webp', 'Proxiserve : réparation après un choc avant'],
+    ['/references/secours-populaire.webp', 'Secours populaire : véhicule suivi par le garage'],
   ] as [string, string][],
   // Autres services du garage (sans page dédiée)
   autresServices: [
