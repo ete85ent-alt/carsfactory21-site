@@ -16,6 +16,7 @@ const MOTS_CLES: Record<string, string[]> = {
   '/diagnostic-automobile': ['voyant', 'diagnostic', 'valise', 'code defaut', 'moteur', 'capteur', 'mode degrade', 'airbag', 'abs', 'perte de puissance'],
   '/entretien-flotte-entreprise': ['flotte', 'entreprise', 'societe', 'parc', 'vehicule de societe', 'professionnel', 'utilitaire', 'commercial', 'flotto', 'gestion de flotte'],
   '/reparation-retour-leasing': ['leasing', 'lld', 'loa', 'location', 'restitution', 'loueur', 'fin de contrat', 'rendre la voiture'],
+  '/recherche-vehicule': ['recherche', 'acheter une voiture', 'achat', 'trouver une voiture', 'voiture sur mesure', 'importation', 'occasion', 'vehicule recherche'],
   '/depannage-auto': ['depannage', 'remorquage', 'panne', 'depanneuse', 'urgence', 'nuit', '24h', 'ne demarre pas', 'en panne'],
 }
 

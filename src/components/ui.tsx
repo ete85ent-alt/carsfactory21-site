@@ -50,6 +50,8 @@ const TRACES: Record<Icone | 'cle' | 'euro' | 'telephone' | 'horloge' | 'lieu' |
   photo: 'M4 7h3l2-3h6l2 3h3v12H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
   coche: 'M5 12l4 4 10-10',
   loupe: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4.2-4.2',
+  // loupe sur une voiture (recherche de véhicule)
+  recherche: 'M10 17a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM20.5 20.5l-6.3-6.3M6.5 12.5l1-2.5h5l1 2.5M6.5 12.5h7',
   bulle: 'M4 5h16v11H9l-5 4z',
   fermer: 'M6 6l12 12M18 6L6 18',
   sms: 'M4 5h16v11H9l-5 4zM8 10h.01M12 10h.01M16 10h.01',

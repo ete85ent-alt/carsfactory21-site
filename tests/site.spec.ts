@@ -101,7 +101,7 @@ test('devis : envoi avec prestation et message de confirmation', async ({ page }
   const form = page.locator('#devis form')
   await form.getByLabel('Nom').fill('Test')
   await form.getByLabel('Téléphone').fill('0600000000')
-  await form.getByLabel('Véhicule').fill('Clio 4, 2017')
+  await form.getByRole('textbox', { name: 'Véhicule' }).fill('Clio 4, 2017')
   await form.getByLabel('Votre demande').fill('Rayure sur la portière avant.')
   await form.getByRole('checkbox').check()
   await form.getByRole('button', { name: /Envoyer/ }).click()
@@ -146,7 +146,7 @@ test('mon véhicule : enregistré puis repris dans le devis', async ({ page }) =
   await fenetre.getByLabel('Année').fill('2018')
   await fenetre.getByRole('button', { name: 'Enregistrer mon véhicule' }).click()
   await expect(page.getByText('Votre véhicule : Peugeot 208 (2018)')).toBeVisible()
-  await expect(page.locator('#devis form').getByLabel('Véhicule')).toHaveValue('Peugeot 208 (2018)')
+  await expect(page.locator('#devis form').getByRole('textbox', { name: 'Véhicule' })).toHaveValue('Peugeot 208 (2018)')
 })
 
 test('rendez-vous : jour, heure puis confirmation (démonstration)', async ({ page }) => {
@@ -156,7 +156,7 @@ test('rendez-vous : jour, heure puis confirmation (démonstration)', async ({ pa
   await rdv.getByRole('button', { name: /^\d{2} h \d{2}$/ }).first().click()
   await rdv.getByLabel('Nom').fill('Test')
   await rdv.getByLabel('Téléphone').fill('0600000000')
-  await rdv.getByLabel('Véhicule').fill('Clio 4')
+  await rdv.getByRole('textbox', { name: 'Véhicule' }).fill('Clio 4')
   await rdv.getByRole('button', { name: 'Confirmer le rendez-vous' }).click()
   await expect(rdv.getByText('Rendez-vous demandé')).toBeVisible()
   await expect(rdv.getByText('ce rendez-vous n’est pas enregistré')).toBeVisible()

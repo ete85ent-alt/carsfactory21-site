@@ -4,7 +4,7 @@
  * Chaque page est pré-rendue (routes.tsx) et apparaît dans le plan du site.
  */
 
-export type Icone = 'carrosserie' | 'peinture' | 'sinistre' | 'mecanique' | 'entretien' | 'diagnostic' | 'covering' | 'depannage' | 'flotte' | 'leasing'
+export type Icone = 'carrosserie' | 'peinture' | 'sinistre' | 'mecanique' | 'entretien' | 'diagnostic' | 'covering' | 'depannage' | 'flotte' | 'leasing' | 'recherche'
 
 export type PagePrestation = {
   chemin: string
@@ -156,6 +156,18 @@ export const PRESTATIONS: PagePrestation[] = [
     deroulement: [['État des lieux', 'Vous montrez la voiture ou envoyez des photos : les dégâts que le loueur pourrait relever sont listés.'], ['Devis', 'Vous choisissez les réparations à faire.'], ['Remise en état', 'La voiture est prête pour la restitution.']],
     faq: [['Quand faut-il venir ?', 'Idéalement quelques semaines avant la date de restitution, pour avoir le temps de réparer.'], ['Est-ce moins cher que les frais du loueur ?', 'Cela dépend des dégâts et du barème de votre loueur : comparez le devis avec les frais prévus dans votre contrat.']],
     liees: ['/carrosserie', '/entretien-flotte-entreprise'],
+  },
+  {
+    chemin: '/recherche-vehicule', famille: 'Services', icone: 'recherche', photo: 'garage',
+    nom: 'Recherche de véhicule', resume: 'Vous avez une voiture en tête ? On la trouve pour vous.',
+    titre: 'Recherche de véhicule personnalisée | Cars Factory 21',
+    description: 'Vous cherchez une voiture précise ? Cars Factory 21 la recherche pour vous selon vos critères et votre budget, la contrôle et vous la prépare. Près de Dijon.',
+    h1: 'Recherche de véhicule personnalisée',
+    accroche: 'Vous avez un souhait de voiture : modèle, couleur, motorisation, budget. Nous la cherchons pour vous, nous la vérifions et nous vous la remettons prête à rouler.',
+    interventions: ['Recherche selon vos critères : marque, modèle, année, kilométrage, options, couleur', 'Respect de votre budget', 'Contrôle mécanique et carrosserie du véhicule avant achat', 'Remise en état et préparation si besoin', '[Démarches administratives (carte grise) : à confirmer avec le garage]'],
+    deroulement: [['Votre souhait', 'Vous nous décrivez la voiture recherchée et votre budget.'], ['La recherche', 'Nous cherchons le véhicule et vous proposons les offres sérieuses.'], ['La remise', 'Le véhicule est contrôlé, préparé et vous est remis.']],
+    faq: [['Combien coûte la recherche ?', '[À confirmer avec le garage.]'], ['Trouvez-vous aussi des véhicules utilitaires ?', 'Oui : voiture particulière ou utilitaire, décrivez-nous votre besoin dans le formulaire de devis.']],
+    liees: ['/mecanique-generale', '/carrosserie'],
   },
 ]
 
