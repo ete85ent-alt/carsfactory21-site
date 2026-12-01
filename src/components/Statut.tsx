@@ -18,9 +18,11 @@ export default function StatutOuverture({ clair = false }: { clair?: boolean }) 
   const s = useStatutOuverture()
   // Avant le calcul (page pré-rendue) : simplement les horaires
   const texte = s?.texte ?? 'Du mardi au samedi, 9 h – 19 h'
-  const couleur = !s ? 'bg-white/40' : s.ouvert ? 'bg-[#2FBF62]' : 'bg-[#F2A33A]'
+  // Bandeau vert quand le garage est ouvert, rouge quand il est fermé (texte blanc lisible sur les deux)
+  const couleur = !s ? 'bg-white/40' : 'bg-white'
+  const fond = !s ? (clair ? 'bg-white/12 text-white' : 'bg-fond text-noir') : s.ouvert ? 'bg-[#1E8F47] text-white' : 'bg-rouge text-white'
   return (
-    <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[14px] font-semibold ${clair ? 'bg-white/12 text-white' : 'bg-fond text-noir'}`} role="status">
+    <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[14px] font-semibold ${fond}`} role="status">
       <span className={`h-2.5 w-2.5 rounded-full ${couleur}`} aria-hidden="true" />{texte}
     </span>
   )
