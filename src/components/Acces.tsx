@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Container, Ico, TitreSection, btnRouge } from './ui'
-import { site, accueil, adresseLieu, planOsm, itineraire, voirOsm, type Lieu } from '../config'
+import { site, accueil, adresseLieu, planOsm, itineraire, waze, voirOsm, type Lieu } from '../config'
 
 /** Plan OpenStreetMap, chargé seulement quand il approche de l'écran.
  *  Un voile le couvre jusqu'au premier toucher : sur téléphone, le doigt fait défiler la page au lieu d'être « pris » par le plan. */
@@ -30,6 +30,7 @@ function CarteLieu({ l }: { l: Lieu }) {
         <p className="text-[15px] leading-relaxed text-gris">{l.texte}</p>
         <div className="mt-auto flex flex-wrap items-center gap-4 pt-2">
           <a href={itineraire(l)} target="_blank" rel="noopener noreferrer" className={btnRouge}><Ico nom="lieu" taille={18} />Itinéraire</a>
+          <a href={waze(l)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-noir px-4 text-[15px] font-semibold text-noir no-underline hover:bg-noir hover:text-white">Waze ↗</a>
           <a href={voirOsm(l)} target="_blank" rel="noopener noreferrer" className="text-[14px] font-semibold text-noir">Voir sur OpenStreetMap ↗</a>
         </div>
       </div>
@@ -37,14 +38,14 @@ function CarteLieu({ l }: { l: Lieu }) {
   )
 }
 
-/** L'adresse du garage, à Saint-Apollinaire. Le garage vient chercher le véhicule et le restitue. */
+/** L'adresse du garage, à Chevigny-Saint-Sauveur. Le garage vient chercher le véhicule et le restitue. */
 export default function Acces() {
   return (
     <section id="acces" aria-labelledby="titre-acces" className="scroll-mt-20 bg-fond">
       <Container className="flex flex-col gap-10 py-16 md:py-24">
         <div id="titre-acces">
           <TitreSection label="Nous trouver" titre="Notre adresse"
-            texte="Le garage est à Saint-Apollinaire : on vient chercher votre véhicule et on vous le restitue une fois réparé." />
+            texte="Le garage est à Chevigny-Saint-Sauveur : on vient chercher votre véhicule et on vous le restitue une fois réparé." />
         </div>
         <CarteLieu l={accueil} />
         <p className="text-[13px] text-gris">Plans © contributeurs OpenStreetMap. Horaires : {site.horaires.filter(([j]) => j !== 'Dépannage').map(([j, h]) => `${j} ${h.toLowerCase()}`).join(' · ')}.</p>

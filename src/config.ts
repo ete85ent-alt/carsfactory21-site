@@ -14,14 +14,14 @@ export const site = {
   telephone: '07 59 56 38 39',
   telephoneLien: '+33759563839',
   email: 'contact@carsfactory21.fr',
-  // Adresse du garage, à Saint-Apollinaire ; le garage vient chercher les véhicules et les restitue
-  adresse: { rue: '6 rue de Bastogne', codePostal: '21850', ville: 'Saint-Apollinaire', departement: 'Côte-d’Or' },
-  lienItineraire: 'https://www.google.com/maps/dir/?api=1&destination=47.3391354,5.0720674',
-  // Coordonnées : OpenStreetMap (Nominatim), 30/09/2026
+  // Adresse du garage, à Chevigny-Saint-Sauveur ; le garage vient chercher les véhicules et les restitue
+  adresse: { rue: '1 bis rue de la Fonderie', codePostal: '21800', ville: 'Chevigny-Saint-Sauveur', departement: 'Côte-d’Or' },
+  lienItineraire: 'https://www.google.com/maps/dir/?api=1&destination=47.294513,5.1487131',
+  // Coordonnées : OpenStreetMap (Nominatim), 01/12/2026
   lieux: [
-    { id: 'accueil', titre: 'Notre garage', rue: '6 rue de Bastogne', codePostal: '21850', ville: 'Saint-Apollinaire',
+    { id: 'accueil', titre: 'Notre garage', rue: '1 bis rue de la Fonderie', codePostal: '21800', ville: 'Chevigny-Saint-Sauveur',
       texte: 'Devis, réparation, démarches : tout se fait ici. On vient chercher votre véhicule et on vous le restitue.',
-      lat: 47.3391354, lon: 5.0720674 },
+      lat: 47.294513, lon: 5.1487131 },
   ],
   // Agenda Cal.com du garage (ex. 'cars-factory-21/rendez-vous') : vide = agenda de démonstration
   calLink: '',
@@ -85,7 +85,7 @@ export const site = {
     responsable: 'Khalid Bouimecha, président',
     hebergeur: '[Hébergeur du site, ex. OVH SAS, 2 rue Kellermann, 59100 Roubaix]',
   },
-  zone: ['Chevigny-Saint-Sauveur', 'Dijon', 'Quetigny', 'Saint-Apollinaire', 'Sennecey-lès-Dijon', 'Neuilly-Crimolois', 'Magny-sur-Tille', 'Varois-et-Chaignot', 'Longvic'],
+  zone: ['Chevigny-Saint-Sauveur', 'Dijon', 'Quetigny', 'Sennecey-lès-Dijon', 'Neuilly-Crimolois', 'Magny-sur-Tille', 'Varois-et-Chaignot', 'Longvic'],
 }
 
 export const adresseComplete = `${site.adresse.rue}, ${site.adresse.codePostal} ${site.adresse.ville}`
@@ -96,4 +96,6 @@ export const accueil = site.lieux[0]
 export const planOsm = (l: Lieu, zoom = 0.006) =>
   `https://www.openstreetmap.org/export/embed.html?bbox=${l.lon - zoom},${l.lat - zoom / 2},${l.lon + zoom},${l.lat + zoom / 2}&layer=mapnik&marker=${l.lat},${l.lon}`
 export const itineraire = (l: Lieu) => `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lon}`
+/** Itinéraire dans Waze (l'application si elle est installée, sinon le site). */
+export const waze = (l: Lieu) => `https://waze.com/ul?ll=${l.lat},${l.lon}&navigate=yes`
 export const voirOsm = (l: Lieu) => `https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lon}#map=17/${l.lat}/${l.lon}`

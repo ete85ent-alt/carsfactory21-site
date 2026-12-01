@@ -21,7 +21,7 @@ function donneesGarage() {
   const d: Record<string, unknown> = {
     '@context': 'https://schema.org', '@type': 'AutoRepair', '@id': `${site.siteUrl}/#garage`,
     name: site.nom, url: `${site.siteUrl}/`, image: `${site.siteUrl}/photos/atelier-1920.webp`,
-    description: 'Carrosserie, peinture, covering, réparation après sinistre, mécanique, entretien, diagnostic, dépannage 24 h/24, flottes de véhicules d’entreprise et remise en état avant retour de leasing, à Saint-Apollinaire, près de Dijon.',
+    description: 'Carrosserie, peinture, covering, réparation après sinistre, mécanique, entretien, diagnostic, dépannage 24 h/24, flottes de véhicules d’entreprise et remise en état avant retour de leasing, à Chevigny-Saint-Sauveur, près de Dijon.',
     telephone: site.telephoneLien,
     contactPoint: { '@type': 'ContactPoint', telephone: site.telephoneLien, contactType: 'customer service', areaServed: 'FR', availableLanguage: 'French' },
     geo: { '@type': 'GeoCoordinates', latitude: accueil.lat, longitude: accueil.lon },
@@ -84,12 +84,12 @@ const ETAPES: [string, string][] = [
 
 const FAQ: [string, string][] = [
   ['Puis-je obtenir un devis sans venir au garage ?', 'Oui. Remplissez le formulaire de devis en ajoutant des photos des dégâts et le modèle de votre voiture : le garage vous recontacte pour une première estimation.'],
-  ['Dois-je amener ma voiture au garage ?', 'Non : on vient chercher votre véhicule et on vous le restitue une fois réparé. Le garage est au 6 rue de Bastogne, à Saint-Apollinaire.'],
+  ['Dois-je amener ma voiture au garage ?', 'Non : on vient chercher votre véhicule et on vous le restitue une fois réparé. Le garage est au 1 bis rue de la Fonderie, à Chevigny-Saint-Sauveur.'],
   ['Quels sont les horaires du garage ?', 'Le garage est ouvert du mardi au samedi, de 9 h à 19 h. Il est fermé le lundi et le dimanche. Le dépannage fonctionne 24 h/24, 7 j/7.'],
   ['Le garage s’occupe-t-il des démarches avec mon assurance ?', 'Le garage vous aide à préparer votre dossier et à présenter le véhicule à l’expert si votre assurance en mandate un.'],
   ['Prenez-vous en charge la franchise ?', 'Selon les dossiers, le garage peut prendre en charge votre franchise jusqu’à 450 €. Demandez-le lors de votre devis.'],
   ['Vous occupez-vous des véhicules d’entreprise ?', 'Oui : on s’occupe de votre flotte de véhicules (mécanique, suivi des réparations, entretien, dépannage), avec un seul interlocuteur, ainsi que la remise en état avant le retour de leasing.'],
-  ['Faut-il prendre rendez-vous ?', 'Non : on vous accueille sans rendez-vous, du mardi au samedi de 9 h à 19 h, au garage à Saint-Apollinaire. Vous pouvez aussi réserver un créneau en ligne si vous préférez.'],
+  ['Faut-il prendre rendez-vous ?', 'Non : on vous accueille sans rendez-vous, du mardi au samedi de 9 h à 19 h, au garage à Chevigny-Saint-Sauveur. Vous pouvez aussi réserver un créneau en ligne si vous préférez.'],
 ]
 
 export default function Accueil() {
@@ -319,7 +319,7 @@ export default function Accueil() {
         {/* ── Zone ── */}
         <section aria-labelledby="titre-zone" className="bg-noir text-white">
           <Container className="flex flex-col gap-4 py-10">
-            <h2 id="titre-zone" className="text-[28px] font-bold uppercase leading-none md:text-[40px]">À deux pas de Dijon</h2>
+            <h2 id="titre-zone" className="text-[28px] font-bold uppercase leading-none md:text-[40px]">Notre zone d’intervention</h2>
             <p className="max-w-[720px] text-[15px] text-white/70">Le garage de {accueil.ville} reçoit les conducteurs de toute l’agglomération et des communes voisines.</p>
             <ul className="flex flex-wrap gap-2">
               {site.zone.map((v) => <li key={v} className="rounded-full border border-white/20 px-3 py-1.5 text-[14px] text-white/85">{v}</li>)}

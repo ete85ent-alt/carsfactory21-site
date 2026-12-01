@@ -62,7 +62,7 @@ test('accueil : bouton d’appel et données pour Google', async ({ page }) => {
   await expect(page.locator('a[href="tel:+33759563839"]').filter({ visible: true }).first()).toBeVisible()
   const donnees = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent() ?? '{}')
   expect(donnees['@type']).toBe('AutoRepair')
-  expect(donnees.address.postalCode).toBe('21850')
+  expect(donnees.address.postalCode).toBe('21800')
 })
 
 test('photos : version adaptée à l’écran, pas le 4K sur téléphone', async ({ page, isMobile }) => {
@@ -71,16 +71,24 @@ test('photos : version adaptée à l’écran, pas le 4K sur téléphone', async
   expect(src).toMatch(isMobile ? /-(960|1920)\.webp$/ : /\.webp$/)
 })
 
-test('accès : une seule adresse (Saint-Apollinaire) avec son plan et son itinéraire', async ({ page }) => {
+test('accès : une seule adresse (Chevigny-Saint-Sauveur) avec son plan, son itinéraire et Waze', async ({ page }) => {
   await page.goto('/#acces')
   const acces = page.locator('#acces')
-  await expect(acces.getByText('6 rue de Bastogne, 21850 Saint-Apollinaire')).toBeVisible()
+  await expect(acces.getByText('1 bis rue de la Fonderie, 21800 Chevigny-Saint-Sauveur')).toBeVisible()
   const plans = acces.locator('iframe')
   await expect(plans).toHaveCount(1)
-  await expect(plans.first()).toHaveAttribute('src', /openstreetmap\.org\/export\/embed\.html.*marker=47\.339/)
+  await expect(plans.first()).toHaveAttribute('src', /openstreetmap\.org\/export\/embed\.html.*marker=47.2945/)
   await expect(acces.getByRole('link', { name: 'Itinéraire' })).toHaveCount(1)
-  // l'ancienne adresse de l'atelier n'apparaît plus sur la page (Chevigny reste dans la liste des communes desservies)
-  await expect(page.getByText(/Fonderie/)).toHaveCount(0)
+  await expect(acces.getByRole('link', { name: /Waze/ })).toHaveAttribute('href', 'https://waze.com/ul?ll=47.294513,5.1487131&navigate=yes')
+  // l'ancienne adresse n'apparaît plus nulle part
+  await expect(page.getByText(/Bastogne|Apollinaire|deux pas de Dijon/i)).toHaveCount(0)
+})
+
+test('en-tête : « Suivre le garage » avec les comptes remplis', async ({ page }) => {
+  await page.goto('/')
+  const suivre = page.getByRole('list', { name: 'Suivre le garage' })
+  await expect(suivre.getByRole('link', { name: /TikTok/ })).toHaveAttribute('href', /tiktok.com/)
+  await expect(suivre.getByRole('link', { name: /WhatsApp/ })).toHaveCount(0)
 })
 
 test('vidéo : image de couverture, chargée seulement au clic, fichier servi', async ({ page, request }) => {
@@ -122,7 +130,7 @@ test('téléphone : barre d’actions en bas de l’écran (appeler, rendez-vous
   if (!isMobile) { await expect(barre).toBeHidden(); return }
   await expect(barre).toBeVisible()
   await expect(barre.getByRole('link', { name: 'Appeler' })).toHaveAttribute('href', 'tel:+33759563839')
-  await expect(barre.getByRole('link', { name: 'Itinéraire' })).toHaveAttribute('href', /google\.com\/maps\/dir.*47\.339/)
+  await expect(barre.getByRole('link', { name: 'Itinéraire' })).toHaveAttribute('href', /google\.com\/maps\/dir.*47\.2945/)
   // la barre ne cache pas le bas de page
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
   await expect(page.locator('footer').getByRole('link', { name: 'Confidentialité' })).toBeInViewport()

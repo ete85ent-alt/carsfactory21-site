@@ -53,7 +53,7 @@ export default function Footer() {
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-5">
         <div className="flex flex-col gap-4">
           <Logo grand />
-          <p className="text-[14px] leading-relaxed text-white/60">{site.metier} à Saint-Apollinaire, près de Dijon ({site.adresse.departement}).</p>
+          <p className="text-[14px] leading-relaxed text-white/60">{site.metier} à Chevigny-Saint-Sauveur, près de Dijon ({site.adresse.departement}).</p>
         </div>
         {(['Carrosserie', 'Mécanique', 'Services'] as const).map((famille) => (
           <div key={famille} className="flex flex-col">

@@ -12,11 +12,11 @@
 ## À faire par le garage (le plus efficace)
 
 1. **Fiche Google** : renseigner le site `https://www.carsfactory21.fr`, les horaires, le téléphone 07 59 56 38 39,
-   l'adresse 6 rue de Bastogne, 21850 Saint-Apollinaire — **identiques au caractère près** au site.
+   l'adresse 1 bis rue de la Fonderie, 21800 Chevigny-Saint-Sauveur — **identiques au caractère près** au site.
    Catégorie principale « Carrosserie automobile », secondaires « Garage automobile », « Service de dépannage ».
 2. **Avis** : demander un avis à chaque client (lien de la fiche par SMS ou WhatsApp, QR code au comptoir) et répondre à tous.
 3. **Photos réelles** sur la fiche chaque semaine (atelier, avant / après) et une publication par semaine.
-4. **TikTok** : mettre le lien du site dans la bio ; citer « Saint-Apollinaire » ou « Dijon » dans les vidéos.
+4. **TikTok** : mettre le lien du site dans la bio ; citer « Chevigny-Saint-Sauveur » ou « Dijon » dans les vidéos.
 5. **WhatsApp Business** : même nom, adresse, horaires et lien du site dans le profil.
 6. Annuaires (mêmes nom, adresse, téléphone) : PagesJaunes, Apple Business Connect, Bing Places.
 

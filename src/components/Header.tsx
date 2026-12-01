@@ -5,8 +5,12 @@ import Bandeau from './Bandeau'
 import Recherche from './Recherche'
 import { FenetreVehicule } from './MonVehicule'
 import { Container, Ico, btnRouge } from './ui'
+import { LogoReseau } from './LogosReseaux'
 import { site } from '../config'
 import { decrireVehicule, ouvrirMonVehicule, useVehicule } from '../vehicule'
+
+// « Suivre le garage » : comptes remplis dans la configuration (WhatsApp sert au contact, il reste dans le pied de page)
+const SUIVRE = site.reseaux.filter(([nom, url]) => url && nom !== 'WhatsApp')
 
 // Barre des prestations (comme les rayons d'un centre auto) : défile au doigt sur téléphone
 const RAYONS: [string, string, boolean?][] = [
@@ -41,13 +45,29 @@ export default function Header() {
           Site en cours de construction : certaines informations peuvent encore évoluer.
         </p>
       )}
+      {SUIVRE.length > 0 && (
+        <div className="bg-[#111] text-white">
+          <Container className="flex min-h-10 items-center justify-center gap-1 py-1 md:justify-end">
+            <span className="mr-1 text-[13px] font-semibold uppercase tracking-wide text-white/70">Suivre le garage</span>
+            <ul aria-label="Suivre le garage" className="flex items-center gap-1">
+              {SUIVRE.map(([nom, url]) => (
+                <li key={nom}>
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="flex h-10 items-center gap-1.5 rounded-md px-2 text-[13px] font-semibold text-white no-underline hover:bg-white/10">
+                    <LogoReseau nom={nom} taille={18} /><span className="max-sm:sr-only">{nom}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </div>
+      )}
       <Bandeau />
       <header className="sticky top-0 z-50 bg-noir text-white shadow-[0_2px_10px_rgba(0,0,0,0.3)]">
         <Container className="flex h-[68px] items-center gap-3 md:h-[80px] md:gap-5">
           <a href={vers('/')} className="shrink-0 no-underline" aria-label="Cars Factory 21, accueil"><Logo /></a>
           <Recherche className="hidden flex-1 md:block md:max-w-[520px]" />
           <nav aria-label="Raccourcis" className="ml-auto flex items-center gap-0.5 md:gap-1">
-            <BoutonIcone icone="lieu" libelle="Notre adresse" detail="Saint-Apollinaire" href="/#acces" />
+            <BoutonIcone icone="lieu" libelle="Notre adresse" detail="Chevigny-Saint-Sauveur" href="/#acces" />
             <BoutonIcone icone="voiture" libelle="Mon véhicule" detail={vehicule ? decrireVehicule(vehicule) : 'Préparer mon devis'} onClick={ouvrirMonVehicule} />
             <a href={`tel:${site.telephoneLien}`} className="hidden h-11 items-center gap-2 whitespace-nowrap rounded-md px-3 text-[15px] font-semibold text-white no-underline hover:bg-white/10 lg:flex">
               <Ico nom="telephone" taille={20} />{site.telephone}
