@@ -23,6 +23,16 @@ export type PagePrestation = {
   liees: string[]
   /** Captures d'écran à montrer (ex. l'application Flotto) : public/<src>, ordinateur (16/10) ou téléphone (portrait). */
   galerie?: { titre: string; texte: string; images: { src: string; alt: string; legende: string; format: 'ordinateur' | 'telephone' }[] }
+  /** Forfaits comparés (ex. flottes) : `inclus[i]` = prestation comprise dans la formule i. Uniquement ce que fournit le garage. */
+  forfaits?: Forfaits
+}
+
+export type Forfaits = {
+  titre: string
+  texte: string
+  formules: { nom: string; accroche: string }[]
+  groupes: { titre: string; lignes: { nom: string; inclus: boolean[]; detail?: string }[] }[]
+  mention: string
 }
 
 export const PRESTATIONS: PagePrestation[] = [
@@ -143,6 +153,42 @@ export const PRESTATIONS: PagePrestation[] = [
         { src: '/flotto/tel-conducteur.webp', alt: 'Flotto sur téléphone : espace conducteur', legende: 'L’espace du conducteur', format: 'telephone' },
         { src: '/flotto/tel-garage.webp', alt: 'Flotto sur téléphone : les véhicules de la flotte', legende: 'Tous les véhicules en un écran', format: 'telephone' },
       ],
+    },
+    // Source : Plaquette_commerciale_forfaits_citadines_sans_essuie_glaces_eclairage.xlsx (aucun prix dans le fichier).
+    forfaits: {
+      titre: 'Nos forfaits entreprises',
+      texte: 'L’entretien en toute sérénité : trois formules pour vos citadines, à choisir selon vos besoins.',
+      formules: [
+        { nom: 'Formule 1', accroche: 'L’essentiel pour votre entretien' },
+        { nom: 'Formule 2', accroche: 'Un niveau de services étendu' },
+        { nom: 'Formule 3', accroche: 'Une couverture renforcée' },
+      ],
+      groupes: [
+        { titre: 'Entretien & mécanique', lignes: [
+          { nom: 'Vidange', inclus: [true, true, true], detail: '1 fois par an' },
+          { nom: 'Mises à niveau huile et AdBlue', inclus: [true, true, true], detail: 'Inclus dès la formule 1' },
+          { nom: 'Remplacement des filtres', inclus: [true, true, true], detail: 'Inclus dès la formule 1' },
+        ] },
+        { titre: 'Freinage & équipements', lignes: [
+          { nom: 'Plaquettes et disques de frein', inclus: [true, true, true], detail: 'Remplacement selon les besoins' },
+          { nom: 'Kit de frein arrière', inclus: [true, true, true], detail: 'Remplacement selon les besoins' },
+          { nom: 'Vidange du circuit de freinage', inclus: [true, true, true] },
+          { nom: 'Climatisation', inclus: [true, true, true], detail: '1 fois sur les 24 mois du contrat' },
+          { nom: 'Batterie', inclus: [false, true, true], detail: '1 remplacement sur les 24 mois, si nécessaire' },
+          { nom: 'Contrôle technique', inclus: [false, true, true], detail: '1 présentation + contre-visite si nécessaire' },
+          { nom: 'Pneumatiques', inclus: [false, true, true], detail: '1 jeu de 2 pneumatiques sur les 24 mois' },
+          { nom: 'Distribution', inclus: [false, false, true], detail: 'Selon les préconisations du constructeur' },
+          { nom: 'Amortisseurs', inclus: [false, false, true], detail: '1 jeu de 4 amortisseurs sur les 24 mois' },
+        ] },
+        { titre: 'Services complémentaires', lignes: [
+          { nom: 'Appoint des liquides', inclus: [true, true, true], detail: 'Quand vous le souhaitez' },
+        ] },
+        { titre: 'Diagnostic sécurité', lignes: [
+          { nom: 'Contrôle de la pression des pneus', inclus: [true, true, true], detail: 'Quand vous le souhaitez' },
+          { nom: 'Réparation de crevaison', inclus: [true, true, true], detail: 'Si le pneu est réparable' },
+        ] },
+      ],
+      mention: 'Forfaits pour citadines, sur un contrat de 24 mois. Tarifs sur devis, selon le véhicule.',
     },
   },
   {

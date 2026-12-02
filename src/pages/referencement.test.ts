@@ -22,4 +22,9 @@ describe('titres et descriptions pour Google', () => {
     const chemins = new Set(PRESTATIONS.map((p) => p.chemin))
     for (const p of PRESTATIONS) for (const l of p.liees) expect(chemins.has(l), `${p.chemin} → ${l}`).toBe(true)
   })
+
+  it('chaque ligne de forfait indique chaque formule', () => {
+    for (const p of PRESTATIONS) for (const g of p.forfaits?.groupes ?? []) for (const l of g.lignes)
+      expect(l.inclus.length, `${p.chemin} → ${l.nom}`).toBe(p.forfaits!.formules.length)
+  })
 })

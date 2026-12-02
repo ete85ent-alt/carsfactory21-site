@@ -93,6 +93,61 @@ export default function Prestation({ chemin }: { chemin: string }) {
           </section>
         )}
 
+        {/* ── Forfaits comparés (ex. forfaits entreprises de la page flotte) ── */}
+        {p.forfaits && (
+          <section aria-labelledby="titre-forfaits">
+            <Container className="flex flex-col gap-8 py-16 md:py-24">
+              <div id="titre-forfaits"><TitreSection label="Forfaits citadines" titre={p.forfaits.titre} texte={p.forfaits.texte} /></div>
+              <ul className="grid gap-3 sm:grid-cols-3">
+                {p.forfaits.formules.map((f, n) => (
+                  <li key={f.nom} className="flex flex-col gap-1 rounded-lg border-t-4 border-rouge bg-fond p-5">
+                    <p className="font-titre text-[28px] font-bold uppercase leading-none">{f.nom}</p>
+                    <p className="text-[16px] text-gris">{f.accroche}</p>
+                    <p className="pt-2 text-[14px] font-semibold text-rouge">{p.forfaits!.groupes.flatMap((g) => g.lignes).filter((l) => l.inclus[n]).length} prestations incluses</p>
+                  </li>
+                ))}
+              </ul>
+              <table className="w-full border-collapse text-left">
+                <caption className="sr-only">Prestations incluses dans chaque formule</caption>
+                <thead>
+                  <tr className="border-b-2 border-noir">
+                    <th scope="col" className="py-3 pr-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-gris">Prestation</th>
+                    {p.forfaits.formules.map((f, n) => (
+                      <th key={f.nom} scope="col" className="w-12 px-1 py-3 text-center font-titre text-[18px] font-bold uppercase sm:w-32 sm:text-[20px]">
+                        <span aria-hidden="true" className="sm:hidden">F{n + 1}</span><span className="sr-only sm:not-sr-only">{f.nom}</span>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                {p.forfaits.groupes.map((g) => (
+                  <tbody key={g.titre}>
+                    <tr><th scope="rowgroup" colSpan={p.forfaits!.formules.length + 1} className="bg-noir px-3 py-2 font-titre text-[17px] font-bold uppercase tracking-wide text-white">{g.titre}</th></tr>
+                    {g.lignes.map((l) => (
+                      <tr key={l.nom} className="border-b border-ligne">
+                        <th scope="row" className="py-3 pr-2 font-normal">
+                          <span className="block text-[16px] font-semibold">{l.nom}</span>
+                          {l.detail && <span className="block text-[14px] leading-snug text-gris">{l.detail}</span>}
+                        </th>
+                        {l.inclus.map((ok, n) => (
+                          <td key={n} className="px-1 py-3 text-center align-middle">
+                            {ok
+                              ? <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-rouge text-white"><Ico nom="coche" taille={14} /><span className="sr-only">Inclus</span></span>
+                              : <span className="text-[18px] text-ligne"><span aria-hidden="true">—</span><span className="sr-only">Non inclus</span></span>}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                ))}
+              </table>
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-[15px] text-gris">{p.forfaits.mention}</p>
+                <a href="#devis" className={`${btnRouge} self-start sm:self-auto`}>Demander un devis</a>
+              </div>
+            </Container>
+          </section>
+        )}
+
         <section className="bg-fond">
           <Container className="grid gap-10 py-16 md:py-20 lg:grid-cols-12">
             <div className="lg:col-span-4"><TitreSection label="FAQ" titre="Vos questions" /></div>
