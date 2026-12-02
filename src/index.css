@@ -24,7 +24,7 @@
   --font-titre: "Barlow Condensed", "Arial Narrow", sans-serif;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+html { color-scheme: only light; scroll-behavior: smooth; scroll-padding-top: 100px; }
 body { @apply bg-white text-noir font-sans antialiased; }
 /* Téléphone : place pour la barre d'actions fixée en bas de l'écran */
 @media (max-width: 1023px) { body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); } html { scroll-padding-bottom: 76px; } }
