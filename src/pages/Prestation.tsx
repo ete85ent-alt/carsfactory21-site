@@ -131,7 +131,7 @@ export default function Prestation({ chemin }: { chemin: string }) {
                         {l.inclus.map((ok, n) => (
                           <td key={n} className="px-1 py-3 text-center align-middle">
                             {ok
-                              ? <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-rouge text-white"><Ico nom="coche" taille={14} /><span className="sr-only">Inclus</span></span>
+                              ? <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#1E8F47] text-white"><Ico nom="coche" taille={14} /><span className="sr-only">Inclus</span></span>
                               : <span className="text-[18px] text-ligne"><span aria-hidden="true">—</span><span className="sr-only">Non inclus</span></span>}
                           </td>
                         ))}
