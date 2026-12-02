@@ -10,7 +10,7 @@ export const site = {
   // Adresse du site en ligne : à confirmer (nom de domaine pas encore choisi)
   siteUrl: 'https://www.carsfactory21.fr',
   // Bandeau « Site en cours de construction » en haut de toutes les pages : passer à false quand le site est terminé
-  enConstruction: true,
+  enConstruction: false,
   telephone: '07 59 56 38 39',
   telephoneLien: '+33759563839',
   email: 'contact@carsfactory21.fr',
@@ -56,11 +56,11 @@ export const site = {
   // logo : fichier déposé dans public/references/ (ex. '/references/eiffage.svg'), avec l'accord de l'entreprise ;
   // vide = le nom est écrit en lettres. nom vide = emplacement libre, visible seulement sur la démonstration.
   references: [
-    { nom: 'Eiffage', logo: '' },
-    { nom: 'Colas', logo: '' },
-    { nom: 'SPIE', logo: '' },
-    { nom: 'Proxiserve', logo: '' },
-    { nom: 'Secours populaire', logo: '' },
+    { nom: 'Eiffage', logo: '/references/logo-eiffage.svg' },
+    { nom: 'Colas', logo: '/references/logo-colas.webp' },
+    { nom: 'SPIE', logo: '/references/logo-spie.svg' },
+    { nom: 'Proxiserve', logo: '/references/logo-proxiserve.svg' },
+    { nom: 'Secours populaire', logo: '/references/logo-secours-populaire.webp' },
   ] as { nom: string; logo: string }[],
   // Photos de véhicules d'entreprises clientes : [fichier dans public/references/, légende].
   // Fichier vide = encadré vide (visible aussi sur le vrai site, en attendant la photo) ; retirer la ligne pour supprimer l'encadré.
